@@ -35,3 +35,6 @@ __pycache__/
 
 # Записи, які отримав локальний хаб
 demo-hub/readings.json
+
+# РљР»СЋС‡ РїС–РґРїРёСЃСѓ release
+/signing/

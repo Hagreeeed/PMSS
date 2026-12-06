@@ -1,7 +1,7 @@
 package com.example.lab7.data.device
 
 import android.content.Context
-import com.example.lab7.domain.LightClassifier
+import com.example.lab7.domain.device.LightClassifier
 import com.example.lab7.domain.model.LightClass
 import com.example.lab7.domain.model.Prediction
 import org.tensorflow.lite.DataType

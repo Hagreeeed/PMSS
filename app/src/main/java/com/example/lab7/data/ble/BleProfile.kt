@@ -1,5 +1,6 @@
 package com.example.lab7.data.ble
 
+import com.example.lab7.domain.model.ble.BleDevice
 import java.util.Locale
 import java.util.UUID
 
@@ -11,21 +12,5 @@ object BleProfile {
     const val MAX_PACKET_BYTES = 20 // корисне навантаження ATT при MTU 23
     val DEVICE = BleDevice("02:00:00:00:00:02", "Light Smart Hub", -48)
 
-    fun luxPacket(lux: Float): String? =
-        if (lux.isFinite() && lux in 0f..200_000f) "LUX:${decimal(lux)}" else null
-
     fun decimal(value: Float): String = String.format(Locale.US, "%.1f", value)
 }
-
-data class BleDevice(val address: String, val name: String, val rssi: Int)
-enum class BlePhase { DISCONNECTED, SCANNING, CONNECTING, CONNECTED, DATA_TRANSFER }
-data class BleLog(val id: Long, val time: String, val direction: String, val message: String)
-
-data class BleUiState(
-    val phase: BlePhase = BlePhase.DISCONNECTED,
-    val devices: List<BleDevice> = emptyList(),
-    val notificationsEnabled: Boolean = false,
-    val lastRead: String = "—",
-    val lastNotification: String = "—",
-    val logs: List<BleLog> = emptyList(),
-)

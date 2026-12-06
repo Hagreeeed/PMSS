@@ -5,7 +5,7 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
-import com.example.lab7.domain.SensorSource
+import com.example.lab7.domain.device.SensorSource
 import com.example.lab7.domain.model.Acceleration
 import com.example.lab7.domain.model.SensorSnapshot
 import kotlinx.coroutines.channels.awaitClose
